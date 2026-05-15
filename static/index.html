@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Validator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>File Validator</h1>
+      <p class="subtitle">Upload two Excel files to compare them cell by cell</p>
+    </header>
+
+    <section class="upload-section">
+      <div class="drop-zone" id="zone-a" data-target="file-a">
+        <div class="drop-icon">📄</div>
+        <div class="drop-label">File A (Reference)</div>
+        <div class="drop-hint">Click or drag &amp; drop</div>
+        <input type="file" id="file-a" accept=".xlsx,.xls,.xlsm" hidden />
+        <div class="file-name" id="name-a"></div>
+      </div>
+
+      <div class="vs-badge">VS</div>
+
+      <div class="drop-zone" id="zone-b" data-target="file-b">
+        <div class="drop-icon">📄</div>
+        <div class="drop-label">File B (Compare)</div>
+        <div class="drop-hint">Click or drag &amp; drop</div>
+        <input type="file" id="file-b" accept=".xlsx,.xls,.xlsm" hidden />
+        <div class="file-name" id="name-b"></div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="compare-btn" disabled>Compare Files</button>
+    </div>
+
+    <div id="results" class="results hidden">
+      <div class="summary-bar" id="summary-bar"></div>
+
+      <div class="sheet-tabs" id="sheet-tabs"></div>
+
+      <div class="filter-row">
+        <label><input type="checkbox" id="show-match" checked /> Match</label>
+        <label><input type="checkbox" id="show-diff" checked /> Different</label>
+        <label><input type="checkbox" id="show-missing" checked /> Missing</label>
+        <input type="text" id="search-box" placeholder="Search value…" />
+      </div>
+
+      <div class="table-wrap">
+        <table id="grid">
+          <thead id="grid-head"></thead>
+          <tbody id="grid-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="spinner" class="spinner hidden">
+      <div class="spinner-ring"></div>
+      <div>Comparing…</div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
